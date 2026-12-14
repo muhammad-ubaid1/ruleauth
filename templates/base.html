@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RuleAuth</title>
+<style>
+:root{--bg1:#eef0ff;--bg2:#f8f0ff;--card:rgba(255,255,255,.82);--tx:#1b1f33;--mut:#6a6f87;--bd:rgba(90,90,140,.18);
+ --a1:#6366f1;--a2:#a855f7;--in:#fff;--ok:#12805c;--okbg:#e3f7ee;--er:#b3261e;--erbg:#fdeceb;--sh:0 20px 50px rgba(80,70,160,.18)}
+@media(prefers-color-scheme:dark){:root{--bg1:#0d0f1c;--bg2:#1a1233;--card:rgba(28,31,50,.78);--tx:#eceefb;--mut:#9aa0bd;--bd:rgba(150,150,220,.16);
+ --a1:#7c7fff;--a2:#c084fc;--in:#12142340;--ok:#5be0b0;--okbg:rgba(40,160,110,.15);--er:#ff9a92;--erbg:rgba(220,70,60,.15);--sh:0 20px 60px rgba(0,0,0,.45)}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--tx);font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif;
+ background:radial-gradient(900px 500px at 12% -10%,color-mix(in srgb,var(--a1) 28%,transparent),transparent),
+ radial-gradient(800px 500px at 100% 110%,color-mix(in srgb,var(--a2) 26%,transparent),transparent),
+ linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bg span{position:absolute;bottom:-70px;font-weight:800;opacity:.07;animation:rise linear infinite;color:var(--a1)}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg)}}
+main{position:relative;z-index:1;max-width:580px;margin:0 auto;padding:34px 16px 50px}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:22px;font-size:1.55rem;font-weight:800;letter-spacing:-.5px}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:1.2rem;
+ background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 8px 20px color-mix(in srgb,var(--a1) 45%,transparent)}
+.card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bd);
+ border-radius:20px;padding:30px;box-shadow:var(--sh);animation:pop .45s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+h1{margin:0 0 4px;font-size:1.55rem;letter-spacing:-.4px}
+p.sub{color:var(--mut);margin:0 0 20px}
+label{display:block;margin:16px 0 6px;font-weight:600;font-size:.88rem}
+input,select{width:100%;padding:12px 14px;border:1.5px solid var(--bd);border-radius:12px;background:var(--in);color:var(--tx);font:inherit;transition:.2s}
+input:focus,select:focus{outline:0;border-color:var(--a1);box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 22%,transparent)}
+button,.btn{margin-top:20px;padding:12px 22px;border:0;border-radius:12px;color:#fff;font:inherit;font-weight:600;cursor:pointer;
+ text-decoration:none;display:inline-block;background:linear-gradient(135deg,var(--a1),var(--a2));
+ box-shadow:0 8px 20px color-mix(in srgb,var(--a1) 35%,transparent);transition:.2s}
+button:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+button.sec,.btn.sec{background:transparent;color:var(--a1);border:1.5px solid var(--a1);box-shadow:none}
+.btn.danger{background:linear-gradient(135deg,#ef4444,#f97316);box-shadow:0 8px 20px rgba(239,68,68,.3)}
+.flash{padding:11px 14px;margin-bottom:14px;border-radius:12px;font-size:.93rem;border:1px solid var(--bd);background:var(--card)}
+.flash.success{background:var(--okbg);color:var(--ok);border-color:transparent}
+.flash.error{background:var(--erbg);color:var(--er);border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.grid span{padding:18px 6px;text-align:center;font-size:1.65rem;font-weight:800;border-radius:16px;user-select:none;
+ background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--a1),var(--a2)) border-box;
+ border:2px solid transparent;transform:rotate(var(--r,0deg));animation:tile .5s ease both;animation-delay:var(--d,0s);
+ text-shadow:0 1px 0 rgba(0,0,0,.08)}
+@keyframes tile{from{opacity:0;transform:translateY(12px) rotate(var(--r,0deg)) scale(.85)}}
+.steps{display:flex;gap:8px;margin-bottom:18px}.steps i{flex:1;height:6px;border-radius:9px;background:var(--bd)}
+.steps i.on{background:linear-gradient(90deg,var(--a1),var(--a2))}
+small,.mut{color:var(--mut)}a{color:var(--a1);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+code{background:color-mix(in srgb,var(--a1) 14%,transparent);padding:1px 6px;border-radius:6px;font-size:.88em}
+.links{margin-top:20px;display:flex;justify-content:space-between;font-size:.92rem}
+.hero{text-align:center}.tick{width:78px;height:78px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:2.4rem;color:#fff;
+ background:linear-gradient(135deg,#10b981,#34d399);box-shadow:0 12px 30px rgba(16,185,129,.4);animation:pop .6s ease both}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.actions a{margin:0;text-align:center;padding:16px}
+.info{margin-top:18px;padding:12px 14px;border-radius:12px;border:1px dashed var(--bd);color:var(--mut);font-size:.9rem}
+#testout .grid{grid-template-columns:repeat(4,1fr)}#testout .grid span{font-size:1.2rem;padding:10px 4px}
+.foot{text-align:center;margin-top:22px;font-size:.82rem}
+@media(max-width:480px){.grid{grid-template-columns:repeat(4,1fr);gap:8px}.grid span{font-size:1.3rem;padding:14px 2px}.actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(prefers-color-scheme:dark){select{color-scheme:dark}select option{background:#000;color:#fff}}
+</style></head><body>
+<div class="bg" id="bg"></div>
+<main>
+<div class="brand"><div class="logo">&#9670;</div>RuleAuth</div>
+{% for cat, m in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+<div class="card">{% block body %}{% endblock %}</div>
+<p class="mut foot">Remember a rule, not a password.</p>
+</main>
+<script>
+const bg=document.getElementById('bg');
+for(let i=0;i<22;i++){const s=document.createElement('span');s.textContent=1+Math.floor(Math.random()*99);
+s.style.cssText=`left:${Math.random()*100}%;font-size:${18+Math.random()*34}px;animation-duration:${16+Math.random()*20}s;animation-delay:-${Math.random()*28}s`;bg.appendChild(s)}
+</script>
+</body></html>

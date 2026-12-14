@@ -1,0 +1,33 @@
+<label>Quick presets</label>
+<select id="preset"><option value="">-- choose a preset or build your own --</option>
+{% for p in presets %}<option value='{{ p|tojson|forceescape }}'>{{ p.name }}</option>{% endfor %}</select>
+
+<label>Step 1: Which numbers do I pick? <small>(condition on x = value, i = position, n = count)</small></label>
+<input name="filter" id="filter" value="x % 3 == 0" required maxlength="80">
+<small>Examples: <code>x % 2 == 0</code>, <code>i % 2 == 0</code>, <code>x &gt; 50 and x % 5 == 0</code></small>
+
+<label>Step 2: What do I do to each picked number?</label>
+<input name="map" id="map" value="x" required maxlength="80">
+<small>Examples: <code>x</code>, <code>x * 2 + 1</code>, <code>digsum(x)</code>, <code>rev(x)</code>, <code>x % 10</code></small>
+
+<label>Step 3: How do I combine the results?</label>
+<select name="agg" id="agg">{% for k,v in aggs.items() %}<option value="{{k}}">{{v}}</option>{% endfor %}</select>
+
+<button type="button" class="sec" id="testbtn">Test my rule</button>
+<div id="testout" style="margin-top:12px"></div>
+<script>
+const $=id=>document.getElementById(id);
+$('preset').onchange=e=>{if(!e.target.value)return;const p=JSON.parse(e.target.value);
+ $('filter').value=p.filter;$('map').value=p.map;$('agg').value=p.agg;};
+$('testbtn').onclick=async()=>{
+ const o=$('testout');o.textContent='Testing...';
+ const r=await fetch('/api/test_rule',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({filter:$('filter').value,map:$('map').value,agg:$('agg').value})});
+ const d=await r.json();
+ if(!d.ok){o.innerHTML='<span class="err"></span>';o.firstChild.textContent=d.error;return;}
+ o.innerHTML='<div class="grid"></div><div class="mut"></div><b></b>';
+ d.numbers.forEach((n,k)=>{const s=document.createElement('span');s.textContent=n;s.style.setProperty('--d',(k*0.05)+'s');o.firstChild.appendChild(s)});
+ o.children[1].textContent=d.description;
+ o.children[2].textContent='Correct response for this sample: '+d.answer+'   (picked & transformed: '+d.selected.join(', ')+')';
+};
+</script>

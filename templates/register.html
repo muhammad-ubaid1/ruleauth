@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h1>Create your account</h1><p class="sub">Invent a rule you can compute in your head. Don't write it down.</p>
+<form method="post">
+<label>Username</label><input name="username" required minlength="3" maxlength="20" placeholder="letters, digits, underscore">
+<label>Gmail / e-mail (used for recovery)</label><input name="email" type="email" required placeholder="you@gmail.com">
+{% include "_rule_builder.html" %}
+<button>Register</button> <a class="btn sec" href="{{ url_for('login') }}">Back to login</a>
+</form>{% endblock %}

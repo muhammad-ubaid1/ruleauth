@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<div class="hero"><div class="tick">&#10003;</div>
+<h1>Welcome, {{ user.username }}!</h1>
+<p class="sub">You have successfully logged in.</p></div>
+<div class="actions">
+<a class="btn" href="{{ url_for('change_rule') }}">&#9881; Change rule</a>
+<a class="btn danger" href="{{ url_for('logout') }}">&#10162; Log out</a></div>
+<div class="info">Signed in as <b>{{ user.username }}</b> &middot; recovery e-mail: {{ user.email }}<br>
+Changing your rule asks you to solve one challenge with your current rule first.</div>
+{% endblock %}

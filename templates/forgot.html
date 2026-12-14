@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<h1>Forgot your rule?</h1><p class="sub">Enter your registered e-mail and we'll send a 6-digit code.</p>
+<form method="post"><label>E-mail</label><input name="email" type="email" required autofocus placeholder="you@gmail.com">
+<button>Send code</button> <a class="btn sec" href="{{ url_for('login') }}">Back</a></form>{% endblock %}

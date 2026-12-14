@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<h1>Enter the code</h1><p class="sub">Check your inbox (and spam). The code is valid for 10 minutes.</p>
+<form method="post"><label>6-digit code</label>
+<input name="code" required maxlength="6" pattern="[0-9]{6}" inputmode="numeric" autofocus autocomplete="off"
+ placeholder="123456" style="font-size:1.6rem;letter-spacing:.5rem;text-align:center">
+<button>Verify</button> <a class="btn sec" href="{{ url_for('forgot') }}">Resend</a></form>{% endblock %}

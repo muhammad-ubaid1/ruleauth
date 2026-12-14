@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<h1>Choose your new rule</h1><p class="sub">Identity confirmed. Pick a new rule, test it, then save.</p>
+<form method="post">{% include "_rule_builder.html" %}
+<button>Save new rule</button> <a class="btn sec" href="{{ url_for('dashboard') }}">Cancel</a></form>{% endblock %}

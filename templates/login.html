@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h1>Welcome back</h1><p class="sub">No password needed. Enter your username, then apply your secret rule.</p>
+<form method="post"><label>Username</label>
+<input name="username" value="{{ username }}" required autofocus autocomplete="username" placeholder="your username">
+<button>Continue &rarr;</button></form>
+<div class="links"><a href="{{ url_for('register') }}">Create account</a><a href="{{ url_for('forgot') }}">Forgot rule?</a></div>
+{% endblock %}
